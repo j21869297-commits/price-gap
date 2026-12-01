@@ -1,0 +1,27 @@
+# Local data: fetched prices, news database, AI answers (created when you run the pipelines)
+data/
+*.sqlite
+*.db
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Desktop app (Tauri / Rust) build output and generated schemas
+target/
+desktop/src-tauri/gen/
+node_modules/
+
+# Local-only files and secrets
+*.local.*
+.env
+.env.*
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

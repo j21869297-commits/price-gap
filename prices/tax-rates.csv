@@ -1,0 +1,10 @@
+region,tax_id,tax_name,kind,rate,rate_text,amount,currency,applies_to,source,url,date,verified,compare,notes
+jp,jp-consumption-standard,消費稅（標準稅率）,sales,10,10%,,,一般商品與服務,国税庁 No.6303 消費税の税率,https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6303.htm,2026-11-30,true,tax-sales-standard,含地方消費稅
+jp,jp-consumption-reduced,消費稅（輕減稅率）,sales,8,8%,,,飲食料品（外食與酒類除外）、訂閱報紙,国税庁 No.6303 消費税の税率,https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6303.htm,2026-11-30,true,,頁面寫 2027-04-01 至 2029-03-31 食品暫時適用較低稅率，稅率數字頁面沒寫
+cn,cn-vat-standard,增值稅（一般稅率）,sales,13,13%,,,一般貨物銷售與進口,國家稅務總局法規庫：增值稅法第十條,https://fgk.chinatax.gov.cn/zcfgk/c100009/c5237365/content.html,2026-11-30,true,tax-sales-standard,增值稅法 2026-01-01 施行；實施條例：https://www.gov.cn/gongbao/2026/issue_12486/202601/content_7054232.html
+tw,tw-business-standard,營業稅（一般稅率）,sales,5,5%,,,一般商品與服務,營業稅法第 10 條（法條寫 5%～10% 由行政院定；實徵 5% 的核定文件還沒打開確認）,https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=G0340080&flno=10,2026-11-30,false,tax-sales-standard,台灣標價依法含營業稅
+jp,jp-income-tax,所得稅（國稅）,income,,5%～45%（7 級）,,,個人所得,国税庁 No.2260 所得税の税率,https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm,2026-11-30,true,,另有復興特別所得稅；住民稅另計
+cn,cn-income-tax,個人所得稅（綜合所得）,income,,3%～45%（7 級）,,,個人綜合所得,國家稅務總局 2019 年公告（中國政府網公報）,https://www.gov.cn/gongbao/content/2019/content_5386991.htm,2026-11-30,false,,二手整理與 2019 預扣率表一致；稅務總局原頁還沒打開
+jp,jp-auto-tax-1500-2000,自動車稅（種別割）1500～2000cc,vehicle,,每年 36000 円,36000,JPY,2019-10-01 後新登錄的自用乘用車,総務省 自動車税種別割 說明頁,https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/131410.html,2026-11-30,false,,數字來自搜尋摘錄，頁面本身沒逐條核對
+tw,tw-license-tax-1801-2400,使用牌照稅 1801～2400cc,vehicle,,每年 11230 元,11230,TWD,自用小客車,財政部 稅務入口網 使用牌照稅,https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/vehicle-license-tax/2Jv5NBY,2026-11-30,true,,燃料費另計；純電小客車免徵到 2030-12-31
+tw,tw-license-tax-2401-3000,使用牌照稅 2401～3000cc,vehicle,,每年 15210 元,15210,TWD,自用小客車,財政部 稅務入口網 使用牌照稅,https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-saving-manual/local/vehicle-license-tax/2Jv5NBY,2026-11-30,true,,燃料費另計

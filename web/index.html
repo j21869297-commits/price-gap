@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>資訊差・日本／中國／台灣 價格差異</title>
+  <meta name="description" content="本機儀表板：比較日本、中國、台灣三地的產品與價格差異。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Sans+SC:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+  <link href="styles.css" rel="stylesheet">
+  <!-- 桌面 App（Tauri）才會啟用自訂標題列；瀏覽器版這支腳本什麼都不做 -->
+  <script src="titlebar.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
+
+  <div class="titlebar" id="titlebar" data-tauri-drag-region>
+    <div class="tb-brand" data-tauri-drag-region>
+      <svg class="tb-mark" viewBox="0 0 1024 1024" aria-hidden="true">
+        <rect x="32" y="32" width="960" height="960" rx="220" fill="#0B0C08"/>
+        <circle cx="400" cy="512" r="236" fill="#B18434"/>
+        <circle cx="624" cy="512" r="236" fill="none" stroke="#EBECEB" stroke-width="56"/>
+      </svg>
+      <span class="tb-title">資訊差</span>
+    </div>
+    <div class="tb-buttons">
+      <button type="button" class="tb-btn" id="tb-min" aria-label="最小化" title="最小化"><span class="tb-dot"><svg class="icon" aria-hidden="true"><use href="#i-win-min"/></svg></span></button>
+      <button type="button" class="tb-btn" id="tb-max" aria-label="最大化" title="最大化"><span class="tb-dot"><svg class="icon" aria-hidden="true"><use href="#i-win-max"/></svg></span></button>
+      <button type="button" class="tb-btn tb-close" id="tb-close" aria-label="關閉" title="關閉"><span class="tb-dot"><svg class="icon" aria-hidden="true"><use href="#i-win-close"/></svg></span></button>
+    </div>
+  </div>
+
+  <div class="demo-strip" id="demo-strip" role="note">
+    <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+    <strong>示範用假資料</strong>
+    <span>這一頁的品項、價格、匯率與來源全部是虛構的，只用來看版面；價格來源查證完成後才會換成真實資料。</span>
+  </div>
+
+  <div class="light">
+    <div class="glow" aria-hidden="true"></div>
+    <header class="topbar wrap">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg>
+        </span>
+        <span class="brand-name">資訊差</span>
+        <span class="brand-sub">日本・中國・台灣 價格差異</span>
+      </div>
+      <nav class="nav" aria-label="頁面區塊">
+        <a href="#fx">匯率</a>
+        <a href="#cats">類別</a>
+        <a href="#ranking">價差排行</a>
+        <a href="#arb">套利機會</a>
+      </nav>
+      <div class="top-actions">
+        <span class="badge-demo" id="badge-demo">示範資料</span>
+        <span class="who" title="本機使用">
+          <span class="avatar" aria-hidden="true">
+            <svg class="icon"><use href="#i-user"/></svg>
+          </span>
+          <span class="who-name">本機</span>
+        </span>
+      </div>
+    </header>
+
+    <main id="main" class="wrap">
+      <p class="load-error" id="load-error" hidden></p>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-left">
+          <p class="eyebrow" id="period"></p>
+          <h1 id="hero-title" class="sr-only">三地價格差異總覽</h1>
+          <div class="score-row reveal">
+            <div class="score">
+              <span class="score-label" id="avg-label">平均價差</span>
+              <span class="score-num" id="avg-gap"></span>
+            </div>
+            <div class="score-meta">
+              <span class="score-level" id="item-count"></span>
+              <span class="score-cadence" id="cadence"></span>
+              <span class="score-formula">價差＝（最貴 − 最便宜）÷ 最便宜</span>
+            </div>
+          </div>
+
+          <section class="fx reveal" id="fx" aria-labelledby="fx-title">
+            <div class="fx-head">
+              <div>
+                <h2 id="fx-title" class="section-title">匯率</h2>
+                <p class="section-note" id="fx-note"></p>
+              </div>
+              <div class="segmented on-light" role="group" aria-label="換算基準貨幣" id="base-toggle">
+                <button type="button" data-base="TWD" aria-pressed="true">以台幣計</button>
+                <button type="button" data-base="JPY" aria-pressed="false">以日圓計</button>
+              </div>
+            </div>
+            <div class="fx-grid" id="fx-grid"></div>
+          </section>
+
+          <div class="notices reveal" id="notices" role="note"></div>
+        </div>
+
+        <div class="hero-right" id="cats">
+          <h2 class="section-title">類別・哪一地最便宜</h2>
+          <div class="card-grid" id="cards"></div>
+        </div>
+      </section>
+
+      <section class="ranking reveal" id="ranking" aria-labelledby="ranking-title">
+        <div class="section-head">
+          <h2 id="ranking-title" class="section-title">價差排行</h2>
+          <p class="section-note" id="ranking-note"></p>
+        </div>
+        <div class="rank-card">
+          <div class="rank-tools">
+            <div class="segmented on-light" role="group" aria-label="依類別篩選" id="cat-filter"></div>
+            <button type="button" class="sort-btn" id="sort-btn">
+              排序：價差
+              <svg class="icon" aria-hidden="true"><use href="#i-sort"/></svg>
+              <span class="sort-dir">由大到小</span>
+            </button>
+          </div>
+          <p class="section-note rank-count" id="rank-count" aria-live="polite"></p>
+          <div class="table-wrap">
+            <table class="price-table" id="price-table">
+              <caption class="sr-only" id="price-caption"></caption>
+              <thead id="price-head"></thead>
+              <tbody id="price-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="dark">
+    <div class="wrap">
+      <section class="arb" id="arb" aria-labelledby="arb-title">
+        <div class="dark-head">
+          <div>
+            <h2 id="arb-title" class="section-title on-dark">套利機會 <span class="count" id="arb-count"></span></h2>
+            <p class="section-note on-dark" id="arb-note"></p>
+          </div>
+        </div>
+        <div class="caveats" role="note" aria-labelledby="caveats-title">
+          <h3 class="caveats-title" id="caveats-title">比價前先確認</h3>
+          <ul>
+            <li><b>含稅或未稅</b>：日本面向消費者的標價依法以含稅（税込）為主，但企業頁或舊資料可能是「税抜」；表中每個價格都標了含稅、未稅或不適用。</li>
+            <li><b>運費與關稅</b>：跨境運費、關稅、代購手續費都沒有算進價差。</li>
+            <li><b>保固</b>：多數保固只在購買地有效，回國後可能無法維修。</li>
+            <li><b>規格差異</b>：電壓、頻段、配方、尺寸各地可能不同，同名不等於同款。</li>
+          </ul>
+        </div>
+        <div class="opp-row" id="opp-row"></div>
+      </section>
+    </div>
+    <footer class="wrap foot">
+      <p id="foot-note">本機頁面，只讀資料檔，不會自己連網抓價格（介面字型由 Google Fonts 載入）。目前顯示的是 <code>mock-data.json</code> 示範資料；價格只是參考，不構成購買建議。</p>
+    </footer>
+  </div>
+
+  <!-- 內嵌 SVG 圖示（線條風格，自繪） -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-win-min" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+      <symbol id="i-win-max" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+      <symbol id="i-win-restore" viewBox="0 0 24 24"><rect x="5" y="9" width="10" height="10" rx="2"/><path d="M9 9V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"/></symbol>
+      <symbol id="i-win-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+      <symbol id="i-sort" viewBox="0 0 24 24"><path d="M8 5v14M5 16l3 3 3-3M16 19V5M13 8l3-3 3 3"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 15v-3l2-4.5A2 2 0 0 1 7.8 6.3h8.4A2 2 0 0 1 18 7.5L20 12v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M4 12h16"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5L6 21z"/><path d="M9 8h6M9 11.5h6M9 15h4"/></symbol>
+      <symbol id="i-device" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 3h4v3h-4z"/><path d="M9 6h6l1 3v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9z"/><path d="M8 12h8"/></symbol>
+      <symbol id="i-cup" viewBox="0 0 24 24"><path d="M6 8h12l-1.3 11.2a2 2 0 0 1-2 1.8H9.3a2 2 0 0 1-2-1.8z"/><path d="M5 8h14M9 4.5 10 8M14 3l-1 5"/></symbol>
+      <symbol id="i-mountain" viewBox="0 0 24 24"><path d="M3 19 9.5 8l4 6.5L16 11l5 8z"/><path d="M8 10.5 9.5 12l1.5-1.5"/></symbol>
+    </defs>
+  </svg>
+
+  <script src="app.js" defer></script>
+  <script src="scrollbar.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# info-gap pipeline 執行需要的套件（其他都用 Python 標準庫）
+feedparser>=6.0,<7

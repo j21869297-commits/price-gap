@@ -1,0 +1,17 @@
+# 來源設定：預設會讀 sources/news-sources.csv 裡 rss_status 為「已確認」且有 RSS 網址的列。
+# 這個檔案用來在那之外「加」或「減」來源。sources/ 是來源研究清單，另外維護，這裡不改它。
+#
+# 來源 id 規則（CSV 來的）：<地區小寫>-<網站網域去掉 www.>，例如 jp-jiji.com、tw-cna.com.tw。
+# 跑一次 `python -m pipeline.fetch --list` 可以看到目前所有來源的 id。
+#
+# 中國大陸只加公開、不用登入、不用破解反爬的來源。
+
+# 要停用的來源 id。
+remove = []
+
+# 要多加的來源，每個一段 [[add]]：
+# [[add]]
+# id = "tw-cna.com.tw-intworld"      # 自己取，不能和其他 id 重複
+# region = "TW"                       # JP / CN / TW
+# name = "中央通訊社（國際）"
+# rss_url = "https://feeds.feedburner.com/rsscna/intworld"

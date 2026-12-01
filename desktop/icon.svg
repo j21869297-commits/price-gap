@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- 資訊差 App 圖示：兩個交疊的圓（自繪，配色 ink #0B0C08 / amber #B18434 / paper #EBECEB） -->
+  <rect x="32" y="32" width="960" height="960" rx="220" fill="#0B0C08"/>
+  <circle cx="400" cy="512" r="236" fill="#B18434"/>
+  <circle cx="624" cy="512" r="236" fill="none" stroke="#EBECEB" stroke-width="44"/>
+</svg>

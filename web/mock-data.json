@@ -1,0 +1,247 @@
+{
+  "_note": "示範用假資料。所有品項、價格、匯率、來源皆為虛構（品牌一律寫「某牌」），只用來看版面；真的價格來源查證完成後改讀 pipeline 產出的資料。桌面 App 用 include_str! 嵌入本檔，請保留檔案並維持有效 JSON。",
+  "meta": {
+    "isDemo": true,
+    "dataset": "prices",
+    "updated": "2026-11-30 09:00（示範）",
+    "cadence": "手動執行時更新",
+    "notices": [
+      "價格只是參考：通路、促銷、地區都會讓價格不同，下單前請自己再查一次。",
+      "匯率取單一日期的數字，不是即時匯率；換算後的價格只用來比較大小。",
+      "每個價格都標示「含稅」「未稅」或「不適用」；含稅與未稅混在一起時，價差會失真。"
+    ]
+  },
+  "regions": [
+    { "id": "jp", "name": "日本", "code": "JP", "lang": "ja", "currency": "JPY" },
+    { "id": "cn", "name": "中國", "code": "CN", "lang": "zh-Hans", "currency": "CNY" },
+    { "id": "tw", "name": "台灣", "code": "TW", "lang": "zh-Hant", "currency": "TWD" }
+  ],
+  "fx": {
+    "date": "2026-11-28",
+    "label": "2026-11-28 收盤（示範）",
+    "source": "（示範）某匯率來源",
+    "url": "#",
+    "toTWD": { "JPY": 0.21, "CNY": 4.45, "TWD": 1 }
+  },
+  "categories": [
+    { "id": "car", "name": "車", "icon": "car" },
+    { "id": "housing", "name": "房", "icon": "home", "tradable": false },
+    { "id": "tax", "name": "稅", "icon": "receipt", "tradable": false },
+    { "id": "electronics", "name": "3C／家電", "icon": "device" },
+    { "id": "beauty", "name": "美妝／藥妝", "icon": "bottle" },
+    { "id": "food", "name": "食品／零食／飲料", "icon": "cup" },
+    { "id": "outdoor", "name": "潮流／戶外", "icon": "mountain" }
+  ],
+  "items": [
+    {
+      "id": "car-compact",
+      "category": "car",
+      "name": "（示範）某牌 1.5L 小型轎車・新車價",
+      "spec": "標準版・同車型",
+      "prices": {
+        "jp": { "amount": 2380000, "currency": "JPY", "tax": "included", "source": "（示範）某經銷商牌價", "url": "#", "date": "2026-11-28" },
+        "cn": { "amount": 98800, "currency": "CNY", "tax": "included", "source": "（示範）某經銷商牌價", "url": "#", "date": "2026-11-28" },
+        "tw": { "amount": 729000, "currency": "TWD", "tax": "included", "source": "（示範）某經銷商牌價", "url": "#", "date": "2026-11-28" }
+      },
+      "notes": { "shipping": "整車進口要另算關稅、運費與驗車費用", "warranty": "原廠保固通常只在購買地有效", "specDiff": "各地配備、排放規格可能不同" }
+    },
+    {
+      "id": "car-ev",
+      "category": "car",
+      "name": "（示範）某牌純電小型車・新車價",
+      "spec": "標示續航約 400 km",
+      "prices": {
+        "jp": { "amount": 3990000, "currency": "JPY", "tax": "included", "source": "（示範）某品牌官網", "url": "#", "date": "2026-11-27" },
+        "cn": { "amount": 129900, "currency": "CNY", "tax": "included", "source": "（示範）某品牌官網", "url": "#", "date": "2026-11-27" },
+        "tw": { "amount": 1199000, "currency": "TWD", "tax": "included", "source": "（示範）某品牌官網", "url": "#", "date": "2026-11-27" }
+      },
+      "notes": { "specDiff": "未扣除各地購車補助；續航測試標準各地不同" }
+    },
+    {
+      "id": "housing-rent",
+      "category": "housing",
+      "name": "（示範）市中心 1 房公寓月租",
+      "spec": "約 30 m²・某大城市市區",
+      "prices": {
+        "jp": { "amount": 120000, "currency": "JPY", "tax": "na", "source": "（示範）某租屋網中位數", "url": "#", "date": "2026-11-25" },
+        "cn": { "amount": 5500, "currency": "CNY", "tax": "na", "source": "（示範）某租屋網中位數", "url": "#", "date": "2026-11-25" },
+        "tw": { "amount": 22000, "currency": "TWD", "tax": "na", "source": "（示範）某租屋網中位數", "url": "#", "date": "2026-11-25" }
+      },
+      "notes": { "specDiff": "不含管理費、押金與仲介費；城市挑選會大幅影響結果" }
+    },
+    {
+      "id": "housing-new",
+      "category": "housing",
+      "name": "（示範）新成屋每平方公尺單價",
+      "spec": "某大城市市區・每 m²",
+      "prices": {
+        "jp": { "amount": 1250000, "currency": "JPY", "tax": "included", "source": "（示範）某統計資料", "url": "#", "date": "2026-10-31" },
+        "cn": { "amount": 58000, "currency": "CNY", "tax": "included", "source": "（示範）某統計資料", "url": "#", "date": "2026-10-31" },
+        "tw": { "amount": 280000, "currency": "TWD", "tax": "included", "source": "（示範）某統計資料（坪換算為 m²）", "url": "#", "date": "2026-10-31" }
+      },
+      "notes": { "specDiff": "面積計算方式不同（台灣常含公設）" }
+    },
+    {
+      "id": "tax-income",
+      "category": "tax",
+      "name": "（示範）個人所得稅年額",
+      "spec": "年薪約 NT$1,260,000 等值・單身",
+      "prices": {
+        "jp": { "amount": 400000, "currency": "JPY", "tax": "na", "source": "（示範）某稅額試算", "url": "#", "date": "2026-11-20" },
+        "cn": { "amount": 14000, "currency": "CNY", "tax": "na", "source": "（示範）某稅額試算", "url": "#", "date": "2026-11-20" },
+        "tw": { "amount": 45000, "currency": "TWD", "tax": "na", "source": "（示範）某稅額試算", "url": "#", "date": "2026-11-20" }
+      },
+      "notes": { "specDiff": "扣除額、社會保險與地方稅算法各地不同" }
+    },
+    {
+      "id": "tax-sales",
+      "category": "tax",
+      "name": "（示範）買 NT$30,000 等值商品的消費稅／增值稅",
+      "spec": "一般稅率",
+      "prices": {
+        "jp": { "amount": 14286, "currency": "JPY", "tax": "na", "source": "（示範）某稅率表", "url": "#", "date": "2026-11-20" },
+        "cn": { "amount": 877, "currency": "CNY", "tax": "na", "source": "（示範）某稅率表", "url": "#", "date": "2026-11-20" },
+        "tw": { "amount": 1500, "currency": "TWD", "tax": "na", "source": "（示範）某稅率表", "url": "#", "date": "2026-11-20" }
+      }
+    },
+    {
+      "id": "elec-phone",
+      "category": "electronics",
+      "name": "（示範）某牌 256GB 手機",
+      "spec": "6.1 吋・同型號",
+      "prices": {
+        "jp": { "amount": 139800, "currency": "JPY", "tax": "included", "source": "（示範）某官方商店", "url": "#", "date": "2026-11-29" },
+        "cn": { "amount": 5999, "currency": "CNY", "tax": "included", "source": "（示範）某官方商店", "url": "#", "date": "2026-11-29" },
+        "tw": { "amount": 33900, "currency": "TWD", "tax": "included", "source": "（示範）某官方商店", "url": "#", "date": "2026-11-29" }
+      },
+      "notes": { "warranty": "國際保固是否通用要另外確認", "specDiff": "各地版本支援的頻段可能不同" }
+    },
+    {
+      "id": "elec-earbuds",
+      "category": "electronics",
+      "name": "（示範）某牌無線降噪耳機",
+      "spec": "同型號",
+      "prices": {
+        "jp": { "amount": 39600, "currency": "JPY", "tax": "included", "source": "（示範）某家電量販", "url": "#", "date": "2026-11-29" },
+        "cn": { "amount": 1899, "currency": "CNY", "tax": "included", "source": "（示範）某電商旗艦店", "url": "#", "date": "2026-11-29" },
+        "tw": { "amount": 9490, "currency": "TWD", "tax": "included", "source": "（示範）某電商", "url": "#", "date": "2026-11-29" }
+      }
+    },
+    {
+      "id": "elec-washer",
+      "category": "electronics",
+      "name": "（示範）某牌滾筒洗衣機 10 kg",
+      "spec": "同系列・電壓不同",
+      "prices": {
+        "jp": { "amount": 198000, "currency": "JPY", "tax": "included", "source": "（示範）某家電量販", "url": "#", "date": "2026-11-26" },
+        "cn": { "amount": 4299, "currency": "CNY", "tax": "included", "source": "（示範）某電商旗艦店", "url": "#", "date": "2026-11-26" },
+        "tw": { "amount": 39900, "currency": "TWD", "tax": "excluded", "source": "（示範）某家電通路（未稅報價）", "url": "#", "date": "2026-11-26" }
+      },
+      "notes": { "shipping": "大型家電運費與安裝費高", "warranty": "保固只在購買地有效", "specDiff": "日本 100V、中國 220V、台灣 110V，不能直接互用" }
+    },
+    {
+      "id": "beauty-sunscreen",
+      "category": "beauty",
+      "name": "（示範）某牌防曬乳 50 mL",
+      "spec": "SPF50+・同款",
+      "prices": {
+        "jp": { "amount": 1650, "currency": "JPY", "tax": "excluded", "source": "（示範）某藥妝店（稅抜價）", "url": "#", "date": "2026-11-28" },
+        "cn": { "amount": 129, "currency": "CNY", "tax": "included", "source": "（示範）某電商旗艦店", "url": "#", "date": "2026-11-28" },
+        "tw": { "amount": 499, "currency": "TWD", "tax": "included", "source": "（示範）某藥妝連鎖", "url": "#", "date": "2026-11-28" }
+      },
+      "notes": { "specDiff": "各地配方可能依法規調整" }
+    },
+    {
+      "id": "beauty-toner",
+      "category": "beauty",
+      "name": "（示範）某牌保濕化妝水 200 mL",
+      "spec": "同款",
+      "prices": {
+        "jp": { "amount": 2200, "currency": "JPY", "tax": "included", "source": "（示範）某藥妝店", "url": "#", "date": "2026-11-28" },
+        "cn": { "amount": 168, "currency": "CNY", "tax": "included", "source": "（示範）某電商旗艦店", "url": "#", "date": "2026-11-28" },
+        "tw": { "amount": 650, "currency": "TWD", "tax": "included", "source": "（示範）某藥妝連鎖", "url": "#", "date": "2026-11-28" }
+      }
+    },
+    {
+      "id": "beauty-coldmed",
+      "category": "beauty",
+      "name": "（示範）某牌綜合感冒藥 30 錠",
+      "spec": "同品名",
+      "prices": {
+        "jp": { "amount": 1480, "currency": "JPY", "tax": "included", "source": "（示範）某藥妝店", "url": "#", "date": "2026-11-28" },
+        "cn": { "amount": 39, "currency": "CNY", "tax": "included", "source": "（示範）某連鎖藥房", "url": "#", "date": "2026-11-28" },
+        "tw": { "amount": 280, "currency": "TWD", "tax": "included", "source": "（示範）某藥局", "url": "#", "date": "2026-11-28" }
+      },
+      "notes": { "shipping": "藥品跨境寄送多半受限制", "specDiff": "同品名在各地的成分與劑量可能不同" }
+    },
+    {
+      "id": "food-cookie",
+      "category": "food",
+      "name": "（示範）某牌巧克力餅乾 12 入",
+      "spec": "同口味",
+      "prices": {
+        "jp": { "amount": 498, "currency": "JPY", "tax": "included", "source": "（示範）某超市", "url": "#", "date": "2026-11-29" },
+        "cn": { "amount": 32, "currency": "CNY", "tax": "included", "source": "（示範）某超市", "url": "#", "date": "2026-11-29" },
+        "tw": { "amount": 159, "currency": "TWD", "tax": "included", "source": "（示範）某超市", "url": "#", "date": "2026-11-29" }
+      }
+    },
+    {
+      "id": "food-tea",
+      "category": "food",
+      "name": "（示範）某牌無糖綠茶 500 mL",
+      "spec": "寶特瓶",
+      "prices": {
+        "jp": { "amount": 160, "currency": "JPY", "tax": "included", "source": "（示範）某便利商店", "url": "#", "date": "2026-11-29" },
+        "cn": { "amount": 4.5, "currency": "CNY", "tax": "included", "source": "（示範）某便利商店", "url": "#", "date": "2026-11-29" },
+        "tw": { "amount": 29, "currency": "TWD", "tax": "included", "source": "（示範）某便利商店", "url": "#", "date": "2026-11-29" }
+      }
+    },
+    {
+      "id": "food-noodle",
+      "category": "food",
+      "name": "（示範）某牌泡麵 5 入",
+      "spec": "同口味",
+      "prices": {
+        "jp": { "amount": 548, "currency": "JPY", "tax": "excluded", "source": "（示範）某超市（稅抜價）", "url": "#", "date": "2026-11-29" },
+        "cn": { "amount": 19.9, "currency": "CNY", "tax": "included", "source": "（示範）某超市", "url": "#", "date": "2026-11-29" },
+        "tw": { "amount": 129, "currency": "TWD", "tax": "included", "source": "（示範）某超市", "url": "#", "date": "2026-11-29" }
+      },
+      "notes": { "specDiff": "每包重量各地可能不同" }
+    },
+    {
+      "id": "outdoor-jacket",
+      "category": "outdoor",
+      "name": "（示範）某牌防水連帽外套",
+      "spec": "M 號・同型號",
+      "prices": {
+        "jp": { "amount": 35200, "currency": "JPY", "tax": "included", "source": "（示範）某品牌直營店", "url": "#", "date": "2026-11-27" },
+        "cn": { "amount": 1699, "currency": "CNY", "tax": "included", "source": "（示範）某品牌旗艦店", "url": "#", "date": "2026-11-27" },
+        "tw": { "amount": 8980, "currency": "TWD", "tax": "included", "source": "（示範）某品牌直營店", "url": "#", "date": "2026-11-27" }
+      },
+      "notes": { "specDiff": "各地尺寸表不同" }
+    },
+    {
+      "id": "outdoor-boots",
+      "category": "outdoor",
+      "name": "（示範）某牌中筒登山鞋",
+      "spec": "防水款・同型號",
+      "prices": {
+        "jp": { "amount": 26400, "currency": "JPY", "tax": "included", "source": "（示範）某戶外用品店", "url": "#", "date": "2026-11-27" },
+        "cn": { "amount": 1299, "currency": "CNY", "tax": "included", "source": "（示範）某電商旗艦店", "url": "#", "date": "2026-11-27" },
+        "tw": { "amount": 6280, "currency": "TWD", "tax": "included", "source": "（示範）某戶外用品店", "url": "#", "date": "2026-11-27" }
+      }
+    },
+    {
+      "id": "outdoor-tent",
+      "category": "outdoor",
+      "name": "（示範）某牌雙人帳篷",
+      "spec": "三季帳",
+      "prices": {
+        "jp": { "amount": 49500, "currency": "JPY", "tax": "included", "source": "（示範）某戶外用品店", "url": "#", "date": "2026-11-27" },
+        "cn": null,
+        "tw": { "amount": 9800, "currency": "TWD", "tax": "included", "source": "（示範）某戶外用品店", "url": "#", "date": "2026-11-27" }
+      },
+      "notes": { "shipping": "體積大，國際運費高", "specDiff": "示範：中國未找到同型號，只比兩地" }
+    }
+  ]
+}
